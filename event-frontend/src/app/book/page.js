@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Navbar from "../../components/Navbar"; // Adjust path if your Navbar is elsewhere
 
 export default function BookingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -92,7 +91,6 @@ export default function BookingPage() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
-      <Navbar />
       
       <main className="max-w-4xl mx-auto px-6 py-16 md:py-24">
         

@@ -1,1 +1,12 @@
 @import "tailwindcss";
+/* Intro video slot: one square clip covers every viewport.
+   The logo lockup and the welcome line are baked into the clip now, so the
+   DOM mark stays in the component for copy but is not drawn twice. */
+.introvid{position:fixed;inset:0;z-index:200;background:#050302;overflow:hidden;display:block}
+.introvid__clip{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.introvid__scrim{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 78%,rgba(5,3,1,0) 38%,rgba(5,3,1,.35) 78%,rgba(5,3,1,.62) 100%)}
+.introvid__mark{display:none}
+.introvid--out .introvid__clip{opacity:0;transition:opacity .5s ease}
+.introvid--out{opacity:0;transition:opacity .55s ease .4s}
+.introvid--gone{display:none}
