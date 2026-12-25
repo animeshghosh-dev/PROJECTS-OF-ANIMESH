@@ -107,7 +107,7 @@
     if (slideTimer || reduced) return;
     slideTimer = setInterval(function () {
       if (heroVisible && !document.hidden) nextSlide();
-    }, 5200);
+    }, 7000);
   }
   startSlides();
 
