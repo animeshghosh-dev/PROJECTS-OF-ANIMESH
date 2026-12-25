@@ -254,3 +254,17 @@
 /* the topbar sits over a photograph on this page: give it a ground */
 .page-book .topbar{background:linear-gradient(180deg,rgba(10,8,7,.86),rgba(10,8,7,.42) 70%,rgba(10,8,7,0));backdrop-filter:blur(6px)}
 .page-book .topbar.is-stuck{background:rgba(10,8,7,.92)}
+
+/* The kicker is the smallest text on the busiest part of the page and it has to
+   hold on all six slides, including the two pale marigold frames. The type gets
+   its own ground: a soft dark panel behind the header block, full-bleed, fading
+   out at the bottom so it reads as shade rather than a box. */
+/* full-bleed shade over the header zone: no panel edges, the picture keeps its
+   colour below the type and at the sides */
+.bhero__media::after{
+  background:
+    linear-gradient(180deg,rgba(10,8,7,.96) 0%,rgba(10,8,7,.93) 12%,rgba(10,8,7,.88) 26%,
+                    rgba(10,8,7,.82) 40%,rgba(10,8,7,.46) 58%,rgba(10,8,7,.34) 72%,
+                    rgba(10,8,7,.70) 88%,rgba(10,8,7,.96) 100%);
+}
+.bhero__media .slide img{filter:saturate(1.16) contrast(1.06) brightness(.94)}

@@ -180,3 +180,29 @@
     });
   }
 })();
+
+/* ---------------------------------------------------------------------------
+   /book header slideshow. Six frames, seven seconds each, the same crossfade
+   as the landing page (opacity, 1.6s, in book.css). Slides two to six carry
+   loading="lazy" in the markup; the first is eager so the header never sits on
+   a blank field. Starts on a different frame from the landing page.
+   --------------------------------------------------------------------------- */
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.bhero__media .slide'));
+  if (slides.length < 2) return;
+  var i = 0, timer = 0, visible = true;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  function next() {
+    slides[i].classList.remove('is-on');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('is-on');
+  }
+  var hero = document.querySelector('.bhero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(hero);
+  }
+  timer = setInterval(function () {
+    if (visible && !document.hidden) next();
+  }, 7000);
+})();
