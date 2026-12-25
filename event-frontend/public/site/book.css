@@ -26,8 +26,8 @@
   content:"";position:absolute;inset:0;
   /* enough darkening for the type, no more: the canopy has to read as colour */
   background:
-    radial-gradient(78% 38% at 50% 54%,rgba(10,8,7,.58) 0%,rgba(10,8,7,.26) 58%,rgba(10,8,7,0) 100%),
-    linear-gradient(180deg,rgba(10,8,7,.86) 0%,rgba(10,8,7,.26) 16%,rgba(10,8,7,.08) 36%,rgba(10,8,7,.60) 76%,rgba(10,8,7,.96) 100%);
+    radial-gradient(78% 38% at 50% 62%,rgba(10,8,7,.62) 0%,rgba(10,8,7,.28) 58%,rgba(10,8,7,0) 100%),
+    linear-gradient(180deg,rgba(10,8,7,.97) 0%,rgba(10,8,7,.93) 12%,rgba(10,8,7,.86) 24%,rgba(10,8,7,.20) 38%,rgba(10,8,7,.62) 78%,rgba(10,8,7,.96) 100%);
 }
 .bhero__grain{
   position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.10;
@@ -229,3 +229,28 @@
   .bcontact__k{flex:1 0 100%}
   .bcontact .btn{margin-left:0;padding:10px 16px;font-size:10.5px;letter-spacing:.2em}
 }
+
+/* ==========================================================================
+   The booking page opens on the form, not on a full-screen statement. The
+   header is a compact band: kicker, headline, one line, one button to the form.
+   The form card then starts inside the first screen at 390x844.
+   ========================================================================== */
+.bhero{
+  min-height:0;
+  padding:calc(132px + env(safe-area-inset-top,0px)) var(--pad) clamp(22px,3.6vh,30px);
+  align-items:start;
+}
+.bhero h1{font-size:clamp(1.75rem,7.2vw,2.5rem);line-height:1.06}
+.bhero p{max-width:46ch}
+.bhero__cta{margin-top:16px}
+.bhero__media .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.bhero__media .slide.is-on{opacity:1}
+.bhero__media .slide img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+@media (min-width:860px){
+  .bhero{min-height:clamp(380px,52vh,500px);padding-top:calc(96px + env(safe-area-inset-top,0px))}
+}
+
+
+/* the topbar sits over a photograph on this page: give it a ground */
+.page-book .topbar{background:linear-gradient(180deg,rgba(10,8,7,.86),rgba(10,8,7,.42) 70%,rgba(10,8,7,0));backdrop-filter:blur(6px)}
+.page-book .topbar.is-stuck{background:rgba(10,8,7,.92)}

@@ -46,8 +46,12 @@ export default function HomePage() {
 
       <section className="hero" id="hero">
       <div className="hero__media" id="heroMedia">
-      <div className="slide is-on" data-i="0"><picture><source type="image/webp" srcSet="/img/royal-arch.webp" /><img src="/img/royal-arch.jpg" width="1600" height="2400" alt="" aria-hidden="true" fetchPriority="high" decoding="async" /></picture></div>
-      <div className="slide" data-i="1"><picture><source type="image/webp" srcSet="/img/marigold-gold.webp" /><img src="/img/marigold-gold.jpg" width="1200" height="864" alt="" aria-hidden="true" loading="lazy" decoding="async" /></picture></div>
+      <div className="slide is-on" data-i="0"><img src="/img/hero-1.webp" width="900" height="1350" alt="" aria-hidden="true" fetchPriority="high" decoding="async" /></div>
+      <div className="slide" data-i="1"><img data-src="/img/hero-2.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+      <div className="slide" data-i="2"><img data-src="/img/hero-3.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+      <div className="slide" data-i="3"><img data-src="/img/hero-4.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+      <div className="slide" data-i="4"><img data-src="/img/hero-5.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+      <div className="slide" data-i="5"><img data-src="/img/hero-6.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
       </div>
       <div className="hero__scrim"></div>
       <div className="hero__grain"></div>

@@ -39,6 +39,19 @@ export default function IntroVideo({ src = CLIP, poster = STILL }) {
     // The page reveal is keyed to the clip, not to page load: the hero starts
     // animating in just before the last second, so the curtains hand over into
     // a page that is already moving.
+    // The clip carries its own SR monogram and two lines from about 3s in. He
+    // wants the curtain animation and no monogram, so the clip plays the
+    // opening and is held at the moment the hall is open and the monogram has
+    // not yet faded in. The handover is driven by wall clock from the same
+    // duration, so the timing, skip and once-per-session behaviour are
+    // unchanged.
+    const FREEZE_AT = 2.35;
+    let held = false;
+    const hold = () => {
+      if (held || !v) return;
+      if (v.currentTime >= FREEZE_AT) { held = true; try { v.pause(); } catch (e) {} }
+    };
+
     let handedOver = false;
     const handover = () => {
       if (handedOver) return;
@@ -69,6 +82,17 @@ export default function IntroVideo({ src = CLIP, poster = STILL }) {
     };
     const skip = () => { if (state !== 'gone') done(); };
 
+    let exitTimer = 0, doneTimer = 0;
+    const schedule = () => {
+      const d = v.duration;
+      if (!d) return;
+      window.clearTimeout(exitTimer); window.clearTimeout(doneTimer);
+      exitTimer = window.setTimeout(startExit, Math.max(0, (d - 1.2) * 1000));
+      doneTimer = window.setTimeout(() => { handover(); done(); }, d * 1000);
+    };
+    v.addEventListener('loadedmetadata', schedule);
+    v.addEventListener('timeupdate', hold);
+
     v.addEventListener('ended', () => { handover(); done(); });
     v.addEventListener('error', () => { handover(); done(); });
     v.addEventListener('timeupdate', onTime);
@@ -84,6 +108,9 @@ export default function IntroVideo({ src = CLIP, poster = STILL }) {
       window.removeEventListener('wheel', skip);
       window.removeEventListener('touchstart', skip);
       window.removeEventListener('keydown', skip);
+      window.clearTimeout(exitTimer); window.clearTimeout(doneTimer);
+      v.removeEventListener('timeupdate', hold);
+      v.removeEventListener('loadedmetadata', schedule);
       v.removeEventListener('timeupdate', onTime);
       v.removeEventListener('loadedmetadata', onTime);
     };
@@ -97,7 +124,6 @@ export default function IntroVideo({ src = CLIP, poster = STILL }) {
         ref={ref}
         className="introvid__clip"
         src={src}
-        poster={poster}
         muted
         playsInline
         preload="auto"

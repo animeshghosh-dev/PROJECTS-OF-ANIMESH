@@ -52,11 +52,13 @@ export default function BookingPage() {
       <div className="bmain">
       {/* ============ hero ============ */}
       <section className="bhero">
-        <div className="bhero__media">
-          <picture>
-            <source type="image/webp" srcSet="/img/royal-canopy.webp" />
-            <img src="/img/royal-canopy.jpg" width="1200" height="1548" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
-          </picture>
+        <div className="bhero__media" id="heroMedia">
+        <div className="slide is-on" data-i="2"><img src="/img/hero-3.webp" width="900" height="1350" alt="" aria-hidden="true" fetchPriority="high" decoding="async" /></div>
+        <div className="slide" data-i="4"><img data-src="/img/hero-5.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+        <div className="slide" data-i="0"><img data-src="/img/hero-1.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+        <div className="slide" data-i="5"><img data-src="/img/hero-6.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+        <div className="slide" data-i="1"><img data-src="/img/hero-2.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
+        <div className="slide" data-i="3"><img data-src="/img/hero-4.webp" width="900" height="1350" alt="" aria-hidden="true" decoding="async" /></div>
         </div>
         <div className="bhero__grain"></div>
         <div className="decor" data-decor="royal-frame"></div>
@@ -64,18 +66,13 @@ export default function BookingPage() {
           <p className="kicker">Booking · Baripada, Mayurbhanj</p>
           <h1 className="display bhero__title">Plan Your <em>Perfect Event</em></h1>
           <p className="bhero__sub">Provide us with your details, and our team will get back to you with a bespoke proposal.</p>
+          <a className="btn btn--gold bhero__cta" href="#bookForm">Book your date</a>
           <div className="bhero__rule"></div>
         </div>
       </section>
 
       {/* ============ contact ============ */}
-      <section className="bcontact">
-        <div className="bcontact__in">
-          <p className="bcontact__k">Prefer to talk?</p>
-          <a className="bcontact__tel" href="tel:+917735193240">+91 77351 93240</a>
-          <a className="btn btn--small btn--ghost" href="https://wa.me/917735193240" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </section>
+      
 
       {/* ============ form ============ */}
       <section className="book">
@@ -185,6 +182,14 @@ export default function BookingPage() {
             <button className="btn btn--ghost" type="button" id="againBtn">Submit Another Request</button>
           </div>
 
+        </div>
+      </section>
+
+      <section className="bcontact">
+        <div className="bcontact__in">
+          <p className="bcontact__k">Prefer to talk?</p>
+          <a className="bcontact__tel" href="tel:+917735193240">+91 77351 93240</a>
+          <a className="btn btn--small btn--ghost" href="https://wa.me/917735193240" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </section>
       </div>

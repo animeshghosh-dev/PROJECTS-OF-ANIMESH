@@ -239,9 +239,9 @@ body.menu-open .menu-btn span:last-child{transform:translateY(-3px) rotate(-45de
 .slide.is-on{opacity:1}
 .slide img{
   width:100%;height:100%;object-fit:cover;
-  transform:scale(1.06);
-  animation:ken 22s ease-in-out infinite alternate;
-  animation-play-state:paused;
+  transform:scale(1.02);
+  /* no drift: on a phone the slow zoom fought the type and cost frames */
+  animation:none;
 }
 .slide.is-on img{animation-play-state:running}
 /* the royal arch is a tall frame: aim low so the floral mandap, not the sky,
@@ -826,4 +826,43 @@ body.sr-reveal .hero .slide[data-i="0"] img{transform:scale(1);transition:transf
 @media (max-width:560px){
   .cta__contact{gap:8px 14px}
   .cta__contact-k{flex:1 0 100%}
+}
+
+/* ==========================================================================
+   Intro composition, matched to the frame he sent: the curtain animation plays
+   from intro.mp4 and freezes at the moment the hall is open and before the
+   clip's own SR monogram fades in (IntroVideo.js holds it there). On that
+   ground the three lines stack centred: the wordmark, the sub line, the welcome
+   line wrapping to two lines, and a thin gold rule under them.
+   ========================================================================== */
+.introvid .introvid__clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;opacity:1}
+.introvid .introvid__mark{
+  display:flex;position:absolute;inset:0;z-index:2;
+  flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:.62rem;padding:27vh 7vw 0;text-align:center;pointer-events:none;
+}
+.introvid .introvid__word{
+  position:static;font-size:clamp(2.4rem,10vw,3.6rem);line-height:1;margin:0;
+}
+.introvid .introvid__sub{
+  position:static;font-size:clamp(.6rem,2.3vw,.78rem);
+  letter-spacing:.34em;text-transform:uppercase;
+}
+.introvid .introvid__welcome{
+  position:static;font-size:clamp(.55rem,2vw,.7rem);letter-spacing:.18em;
+  text-transform:uppercase;opacity:.82;line-height:1.9;
+  max-width:34ch;                /* two lines, never one thin line */
+}
+.introvid .introvid__line{
+  position:static;transform:none;width:74px;height:1px;margin-top:.6rem;
+  background:linear-gradient(90deg,transparent,#e8cf8a,transparent);
+  box-shadow:0 0 12px rgba(212,175,55,.55);
+}
+/* dark ground with the hall just showing through, as in his frame */
+.introvid .introvid__scrim{
+  /* the text sits in the dark curtain band above the mandap; the mandap itself
+     is pushed back so no ornament shows through the letters or the rule */
+  background:
+    linear-gradient(180deg,rgba(6,4,3,.70) 0%,rgba(6,4,3,.34) 12%,rgba(6,4,3,.42) 28%,
+                    rgba(6,4,3,.70) 44%,rgba(6,4,3,.88) 60%,rgba(6,4,3,.95) 100%);
 }

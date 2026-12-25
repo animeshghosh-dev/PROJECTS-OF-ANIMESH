@@ -30,3 +30,22 @@ are served locally from img/. Nothing is hot-linked from Pexels.
    Licence: Pexels License - free to use, attribution not required,
    modification allowed. https://www.pexels.com/license/
    Used: the landing page hero background (1600x2400, resized and re-encoded).
+
+HERO SLIDESHOW SET (both pages, six slides, served from img/hero-1..6.webp)
+All six are Pexels, all Pexels License (free to use, attribution not required,
+modification allowed, https://www.pexels.com/license/). Resized to 900px wide
+and re-encoded to webp for phones.
+
+  hero-1  img/hero-1.webp   Pexels 33417236  "Traditional Indian Wedding Mandap
+                            Decorated with Flowers"  https://www.pexels.com/photo/33417236/
+  hero-2  img/hero-2.webp   Pexels 12087682  "Marigold Garlands"
+                            https://www.pexels.com/photo/12087682/
+  hero-3  img/hero-3.webp   Pexels 33331285  "Lively Indian Wedding Decor with
+                            Colorful Buntings"  https://www.pexels.com/photo/33331285/
+  hero-4  img/hero-4.webp   Pexels 37187492  "Close-up of Vibrant Orange Marigold
+                            Garlands"  https://www.pexels.com/photo/37187492/
+  hero-5  img/hero-5.webp   Pexels 39797460  "Traditional Indian Wedding Decor
+                            Vivid Floral Arrangements"  https://www.pexels.com/photo/39797460/
+  hero-6  img/hero-6.webp   Pexels 36652869  "Vibrant Marigold Garlands Hanging
+                            Outdoors"  https://www.pexels.com/photo/36652869/
+Each URL was fetched and its title read before it was written here.
