@@ -10,3 +10,19 @@
 .introvid--out .introvid__clip{opacity:0;transition:opacity .5s ease}
 .introvid--out{opacity:0;transition:opacity .55s ease .4s}
 .introvid--gone{display:none}
+
+
+/* ==========================================================================
+   The 3D pages own the whole viewport: no old Navbar, no old footer, no white
+   screen borders, no light body showing through. Done with :has() against the
+   markup the server already sends, so it is correct on the first paint and
+   survives client-side navigation. The body.sr-3d class added by the runtimes
+   stays as a fallback for browsers without :has().
+   ========================================================================== */
+body:has(.sr-3d) .legacy-chrome,
+body:has(.page-book) .legacy-chrome,
+body.sr-3d .legacy-chrome { display: none !important; }
+
+body:has(.sr-3d),
+body:has(.page-book),
+body.sr-3d { background: #0a0807; }

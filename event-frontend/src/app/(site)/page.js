@@ -1,5 +1,5 @@
-import SiteRuntime from '../components/SiteRuntime';
-import IntroVideo from '../components/IntroVideo';
+import SiteRuntime from '../../components/SiteRuntime';
+import IntroVideo from '../../components/IntroVideo';
 
 // Home page. The markup below is the 3D scroll system built for Shreeram Events:
 // the hero, the services stage, the philosophy block, the portfolio corridor and
@@ -10,11 +10,14 @@ import IntroVideo from '../components/IntroVideo';
 export default function HomePage() {
   return (
     <div className="sr-3d">
+      {/* In the HTML the server sends, not injected after hydration: no flash of
+          an unstyled page while the stylesheet loads. */}
+      <link rel="stylesheet" href="/site/site.css" precedence="sr-site" />
       <IntroVideo />
       <header className="topbar" id="topbar">
       <div className="topbar__in">
       <a className="brand" href="#hero" aria-label="Shreeram Events, home">
-      <img src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events" />
+      <img src="/img/logo-192.png" width="84" height="56" alt="Shreeram Events" />
       </a>
       <nav className="nav" aria-label="Main">
       <a href="#hero">Events</a>
@@ -297,7 +300,7 @@ export default function HomePage() {
 
       <footer className="foot">
       <div className="foot__in">
-      <img className="foot__logo" src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events &amp; Wedding Planners" />
+      <img className="foot__logo" src="/img/logo-192.png" width="84" height="56" alt="Shreeram Events &amp; Wedding Planners" />
       <nav className="foot__nav" aria-label="Footer">
       <a href="#services">Services</a>
       <a href="#gallery">Gallery</a>

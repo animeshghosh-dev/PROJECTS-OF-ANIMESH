@@ -1,4 +1,4 @@
-import BookRuntime from '../../components/BookRuntime';
+import BookRuntime from '../../../components/BookRuntime';
 
 // /book. Same design language as the landing page: the site's own topbar and
 // footer, the gold royal frame, and the booking form styled to match.
@@ -16,11 +16,15 @@ export const metadata = {
 export default function BookingPage() {
   return (
     <div className="page-book">
+      {/* Both stylesheets ship in the server HTML so the topbar can never paint
+          at its intrinsic size while CSS loads. */}
+      <link rel="stylesheet" href="/site/site.css" precedence="sr-site" />
+      <link rel="stylesheet" href="/site/book.css" precedence="sr-book" />
       <BookRuntime />
       <header className="topbar" id="topbar">
         <div className="topbar__in">
           <a className="brand" href="/" aria-label="Shreeram Events, home">
-            <img src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events" />
+            <img src="/img/logo-192.png" width="84" height="56" alt="Shreeram Events" />
           </a>
           <nav className="nav" aria-label="Main">
             <a href="/#hero">Events</a>
@@ -187,7 +191,7 @@ export default function BookingPage() {
 
       <footer className="foot">
         <div className="foot__in">
-          <img className="foot__logo" src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events &amp; Wedding Planners" />
+          <img className="foot__logo" src="/img/logo-192.png" width="84" height="56" alt="Shreeram Events &amp; Wedding Planners" />
           <nav className="foot__nav" aria-label="Footer">
             <a href="/#services">Services</a>
             <a href="/#gallery">Gallery</a>
