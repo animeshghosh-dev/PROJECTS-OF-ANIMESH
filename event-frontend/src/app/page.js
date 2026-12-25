@@ -272,6 +272,7 @@ export default function HomePage() {
 
 
       <section className="cta" id="contact">
+      <div className="cta__bg" aria-hidden="true"></div>
       <div className="cta__curtain cta__curtain--l"></div>
       <div className="cta__curtain cta__curtain--r"></div>
       <div className="decor" data-decor="chandelier" data-parallax="0.08"></div>
@@ -284,6 +285,11 @@ export default function HomePage() {
       <div className="cta__actions reveal">
       <a className="btn btn--gold" href="/book">Request a Consultation</a>
       </div>
+      <p className="cta__contact reveal">
+      <span className="cta__contact-k">Prefer to talk?</span>
+      <a className="cta__num" href="tel:+917735193240">+91 77351 93240</a>
+      <a className="cta__wa" href="https://wa.me/917735193240" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
       </div>
       </section>
       </main>

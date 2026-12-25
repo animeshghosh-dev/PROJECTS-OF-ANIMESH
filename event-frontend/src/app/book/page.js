@@ -50,9 +50,8 @@ export default function BookingPage() {
       <section className="bhero">
         <div className="bhero__media">
           <picture>
-            <source type="image/avif" srcSet="/img/6.avif" />
-            <source type="image/webp" srcSet="/img/6.webp" />
-            <img src="/img/6.webp" width="1600" height="883" alt="Palace Illumination" fetchPriority="high" decoding="async" />
+            <source type="image/webp" srcSet="/img/royal-canopy.webp" />
+            <img src="/img/royal-canopy.jpg" width="1200" height="1548" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
           </picture>
         </div>
         <div className="bhero__grain"></div>
@@ -62,6 +61,15 @@ export default function BookingPage() {
           <h1 className="display bhero__title">Plan Your <em>Perfect Event</em></h1>
           <p className="bhero__sub">Provide us with your details, and our team will get back to you with a bespoke proposal.</p>
           <div className="bhero__rule"></div>
+        </div>
+      </section>
+
+      {/* ============ contact ============ */}
+      <section className="bcontact">
+        <div className="bcontact__in">
+          <p className="bcontact__k">Prefer to talk?</p>
+          <a className="bcontact__tel" href="tel:+917735193240">+91 77351 93240</a>
+          <a className="btn btn--small btn--ghost" href="https://wa.me/917735193240" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </section>
 

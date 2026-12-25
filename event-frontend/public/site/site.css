@@ -433,6 +433,21 @@ body.is-live .hero__title .w > span{transform:translate3d(0,0,0)}
 .corridor.is-stacked .pcard__plate p:last-child{font-size:14px}
 
 /* ---------- 11. cta ---------- */
+.cta__bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("../img/marigold-gold.webp");
+  background-size:cover;background-position:50% 38%;
+  opacity:.5;filter:blur(6px) saturate(1.2) brightness(1.04);mix-blend-mode:screen;
+  transform:scale(1.06);
+  -webkit-mask-image:radial-gradient(115% 85% at 50% 46%,#000 26%,rgba(0,0,0,.55) 58%,transparent 84%);
+  mask-image:radial-gradient(115% 85% at 50% 46%,#000 26%,rgba(0,0,0,.55) 58%,transparent 84%);
+}
+.cta::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(58% 44% at 50% 62%,rgba(8,6,5,.72),rgba(8,6,5,.42) 55%,rgba(8,6,5,0) 84%),
+    radial-gradient(70% 55% at 50% 42%,rgba(212,175,55,.10),rgba(10,8,7,0) 70%);
+}
 .cta{
   position:relative;overflow:hidden;text-align:center;
   padding:clamp(120px,20vh,210px) var(--pad) clamp(90px,14vh,170px);
@@ -762,4 +777,38 @@ body.sr-reveal .hero .slide[data-i="0"] img{transform:scale(1);transition:transf
   .rf__c--tr{right:-3.5px;top:-3.5px}
   .rf__c--bl{left:-3.5px;bottom:-3.5px}
   .rf__c--br{right:-3.5px;bottom:-3.5px}
+}
+
+/* ==========================================================================
+   17. contact number
+   The business line, where a visitor would look for it: under the closing
+   call to action, and in the booking page's contact band. Same gold and
+   serif as the rest of the page; tappable as tel: and as wa.me.
+   ========================================================================== */
+.cta__contact{
+  display:flex;align-items:center;justify-content:center;gap:10px 20px;flex-wrap:wrap;
+  margin:clamp(22px,3.2vw,30px) 0 0;
+}
+.cta__contact-k{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(239,231,216,.66);text-shadow:0 1px 6px rgba(0,0,0,.5);
+}
+.cta__num{
+  font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.5rem);letter-spacing:.05em;
+  color:var(--gold-l);text-decoration:none;white-space:nowrap;
+  text-shadow:0 1px 10px rgba(0,0,0,.55);
+  border-bottom:1px solid rgba(212,175,55,.4);padding-bottom:2px;
+  transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.cta__num:hover{color:#fff;border-color:var(--gold)}
+.cta__wa{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(212,175,55,.35);padding:7px 14px;
+  transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
+}
+.cta__wa:hover{background:rgba(212,175,55,.12);border-color:var(--gold);color:var(--gold-l)}
+@media (max-width:560px){
+  .cta__contact{gap:8px 14px}
+  .cta__contact-k{flex:1 0 100%}
 }

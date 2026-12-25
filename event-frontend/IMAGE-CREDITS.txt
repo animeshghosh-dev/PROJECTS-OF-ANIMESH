@@ -1,0 +1,24 @@
+IMAGE CREDITS
+Two stock photographs were added on 25 Dec 2026 as background atmosphere.
+Every picture of an actual Shreeram event on this site is the client's own
+work, untouched, and no stock image appears in the portfolio or is presented
+as one of his events.
+
+1. img/royal-canopy.webp  /  img/royal-canopy.jpg
+   "Lively Indian wedding decor with colorful buntings"
+   Pexels, photo 33331285
+   https://www.pexels.com/photo/lively-indian-wedding-decor-with-colorful-buntings-33331285/
+   Licence: Pexels License - free to use, attribution not required,
+   modification allowed. https://www.pexels.com/license/
+   Used: the /book hero background, softened and darkened under the type.
+
+2. img/marigold-gold.webp  /  img/marigold-gold.jpg
+   "Marigold garlands"
+   Pexels, photo 12087682
+   https://www.pexels.com/photo/marigold-garlands-12087682/
+   Licence: Pexels License - as above.
+   Used: the warm gold glow behind the closing call to action on the landing
+   page.
+
+Both files were re-encoded from the originals (resized, colour adjusted) and
+are served locally from img/. Nothing is hot-linked from Pexels.
