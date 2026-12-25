@@ -6,7 +6,14 @@
 .introvid__clip{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .introvid__scrim{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 78%,rgba(5,3,1,0) 38%,rgba(5,3,1,.35) 78%,rgba(5,3,1,.62) 100%)}
-.introvid__mark{display:none}
+.introvid{background:radial-gradient(58% 46% at 50% 40%,#2c0a13 0%,#140608 52%,#070403 100%)}
+/* The branded clip carries a large SR monogram that sat directly behind the
+   word "Shreeram". The clip is hidden rather than removed, so it still plays and
+   the handover timing is untouched; the wordmark, the "Events & Wedding
+   Planners" line and the welcome line now sit on their own. */
+.introvid__clip{opacity:0}
+.introvid__mark{display:flex;position:absolute;inset:0;z-index:2;flex-direction:column;
+  align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:0 8vw}
 .introvid--out .introvid__clip{opacity:0;transition:opacity .5s ease}
 .introvid--out{opacity:0;transition:opacity .55s ease .4s}
 .introvid--gone{display:none}

@@ -22,3 +22,11 @@ as one of his events.
 
 Both files were re-encoded from the originals (resized, colour adjusted) and
 are served locally from img/. Nothing is hot-linked from Pexels.
+
+3. img/royal-arch.webp  /  img/royal-arch.jpg
+   "Traditional Indian Wedding Mandap Decorated with Flowers"
+   Pexels, photo 33417236
+   https://www.pexels.com/photo/33417236/
+   Licence: Pexels License - free to use, attribution not required,
+   modification allowed. https://www.pexels.com/license/
+   Used: the landing page hero background (1600x2400, resized and re-encoded).

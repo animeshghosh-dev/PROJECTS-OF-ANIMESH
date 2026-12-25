@@ -46,14 +46,8 @@ export default function HomePage() {
 
       <section className="hero" id="hero">
       <div className="hero__media" id="heroMedia">
-      <div className="slide is-on" data-i="0"><picture><source type="image/avif" srcSet="/img/1-800.avif 800w, /img/1-1280.avif 1280w, /img/1.avif 1920w" sizes="100vw" /><source type="image/webp" srcSet="/img/1-800.webp 800w, /img/1-1280.webp 1280w, /img/1.webp 1920w" sizes="100vw" /><img src="/slideshow/1.jpg" width="1600" height="1020" alt="The Royal Mandap" fetchPriority="high" decoding="async"  /></picture></div>
-      <div className="slide" data-i="1"><picture><source type="image/avif" srcSet="/img/6.avif" /><source type="image/webp" srcSet="/img/6.webp" /><img src="/slideshow/6.jpeg" width="1600" height="883" alt="Palace Illumination" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="2"><picture><source type="image/avif" srcSet="/img/2.avif" /><source type="image/webp" srcSet="/img/2.webp" /><img src="/slideshow/2.jpg" width="1600" height="1043" alt="The First Dance" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="3"><picture><source type="image/avif" srcSet="/img/8.avif" /><source type="image/webp" srcSet="/img/8.webp" /><img src="/slideshow/8.jpeg" width="480" height="480" alt="Haldi Vibrance" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="4"><picture><source type="image/avif" srcSet="/img/4.avif" /><source type="image/webp" srcSet="/img/4.webp" /><img src="/slideshow/4.jpeg" width="1600" height="777" alt="The Bride's Arrival" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="5"><picture><source type="image/avif" srcSet="/img/5.avif" /><source type="image/webp" srcSet="/img/5.webp" /><img src="/slideshow/5.jpeg" width="1600" height="1004" alt="A Night to Remember" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="6"><picture><source type="image/avif" srcSet="/img/7.avif" /><source type="image/webp" srcSet="/img/7.webp" /><img src="/slideshow/7.jpeg" width="1600" height="1200" alt="A Feast to Remember" loading="lazy" decoding="async"  /></picture></div>
-      <div className="slide" data-i="7"><picture><source type="image/avif" srcSet="/img/3.avif" /><source type="image/webp" srcSet="/img/3.webp" /><img src="/slideshow/3.jpg" width="1600" height="931" alt="Tablescape Elegance" loading="lazy" decoding="async"  /></picture></div>
+      <div className="slide is-on" data-i="0"><picture><source type="image/webp" srcSet="/img/royal-arch.webp" /><img src="/img/royal-arch.jpg" width="1600" height="2400" alt="" aria-hidden="true" fetchPriority="high" decoding="async" /></picture></div>
+      <div className="slide" data-i="1"><picture><source type="image/webp" srcSet="/img/marigold-gold.webp" /><img src="/img/marigold-gold.jpg" width="1200" height="864" alt="" aria-hidden="true" loading="lazy" decoding="async" /></picture></div>
       </div>
       <div className="hero__scrim"></div>
       <div className="hero__grain"></div>
