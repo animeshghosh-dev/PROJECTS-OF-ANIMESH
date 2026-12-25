@@ -396,6 +396,16 @@
     }
   }
 
+
+  /* ---------- a royal frame: hairlines, corner diamonds, one crest -------- */
+  function royalFrame() {
+    return '<div class="rf">' +
+      '<i class="rf__c rf__c--tl"></i><i class="rf__c rf__c--tr"></i>' +
+      '<i class="rf__c rf__c--bl"></i><i class="rf__c rf__c--br"></i>' +
+      '<span class="rf__crest"></span>' +
+      '</div>';
+  }
+
   var ART = {
     'curtain-left': function () { return curtainStrands(11); },
     'curtain-right': function () { return curtainStrands(29); },
@@ -403,7 +413,8 @@
     'mandap-arch': mandapArch,
     'string-lights': stringLights,
     'chandelier': chandelier,
-    'valance': valance
+    'valance': valance,
+    'royal-frame': royalFrame
   };
   var MOUNT = {
     'gold-dust': mountDust,

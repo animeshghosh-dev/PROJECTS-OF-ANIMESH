@@ -55,14 +55,15 @@ export default function HomePage() {
       <div className="hero__scrim"></div>
       <div className="hero__grain"></div>
       <div className="decor" data-decor="gold-dust" data-parallax="0.05"></div>
+      <div className="decor" data-decor="royal-frame"></div>
 
       <div className="hero__inner" id="heroInner">
-      <p className="kicker reveal">Welcome to the No.1 Event Planner of Mayurbhanj</p>
+      <p className="kicker reveal"><span className="kicker__a">Welcome to the No.1 Event</span>{' '}<span className="kicker__b">Planner of Mayurbhanj</span></p>
       <h1 className="display hero__title">
-      <span className="w"><span>Crafting</span></span>
-      <span className="w"><span>Moments</span></span>
-      <span className="w"><span>That</span></span>
-      <span className="w"><span>Last a</span></span>
+      <span className="w"><span>Crafting</span></span>{' '}
+      <span className="w"><span>Moments</span></span>{' '}
+      <span className="w"><span>That</span></span>{' '}
+      <span className="w"><span>Last a</span></span>{' '}
       <span className="w"><span><em>Lifetime</em></span></span>
       </h1>
       <p className="lede reveal">From intimate traditional rituals in Baripada to grand milestone

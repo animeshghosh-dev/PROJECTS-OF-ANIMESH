@@ -1,202 +1,196 @@
-"use client";
-import { useState } from "react";
+import BookRuntime from '../../components/BookRuntime';
+
+// /book. Same design language as the landing page: the site's own topbar and
+// footer, the gold royal frame, and the booking form styled to match.
+// The form keeps his Web3Forms endpoint, access key, field names and subject
+// line, so submissions land in the same inbox. The runtime for the page is
+// /public/site/book.js, the same plain script the static build uses; React
+// does not own the form's state, so it cannot fight it.
+
+export const metadata = {
+  title: 'Book a Consultation \u00b7 Shreeram Events & Wedding Planners',
+  description:
+    'Tell Shreeram Events your date, venue and the decor you have in mind. Baripada, Mayurbhanj.',
+};
 
 export default function BookingPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' or 'error'
-
-  // Standardized Event Options
-  const eventTypes = [
-    "Wedding", "Reception", "Engagement", "Birthday", "Anniversary", 
-    "Bratapanyana", "Annaprashan", "Pila Chawal", "Kuan Pujan", 
-    "Showroom Decoration", "Pandal Decoration", "Gruha Pravesh", 
-    "Baby Welcome", "Haldi", "Mehendi", "Sangeet"
-  ];
-
-  // Standardized Requirement Options
-  const requirementOptions = [
-    "Theme decor", "Traditional decor", "Luxury decor", 
-    "Decoration", "Tent house", "Light and sound", "Full event"
-  ];
-
-  // Form State
-  const [formData, setFormData] = useState({
-    name: "",
-    mobile: "",
-    whatsapp: "",
-    eventType: "",
-    requirements: [],
-    venue: "",
-    date: "",
-    time: "",
-  });
-
-  // Handle Input Changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  // Handle Checkbox Changes for Requirements
-  const handleRequirementChange = (req) => {
-    setFormData((prev) => {
-      const isSelected = prev.requirements.includes(req);
-      if (isSelected) {
-        return { ...prev, requirements: prev.requirements.filter((r) => r !== req) };
-      } else {
-        return { ...prev, requirements: [...prev.requirements, req] };
-      }
-    });
-  };
-
-  // Handle Form Submission (The Backend Connection)
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    // Prepare data for Web3Forms API
-    const payload = {
-      access_key: "00799dea-5602-4248-ba2a-c025cf166a1b", // <--- PASTE YOUR KEY HERE
-      subject: `New Booking Request from ${formData.name} - ${formData.eventType}`,
-      from_name: "Shreeram Events Booking System",
-      ...formData,
-      requirements: formData.requirements.join(", "), // Convert array to string for email
-    };
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setSubmitStatus("success");
-        // Reset form
-        setFormData({ name: "", mobile: "", whatsapp: "", eventType: "", requirements: [], venue: "", date: "", time: "" });
-      } else {
-        setSubmitStatus("error");
-      }
-    } catch (error) {
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
-      
-      <main className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-        
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">Plan Your Perfect Event</h1>
-          <p className="text-slate-600">Provide us with your details, and our team will get back to you with a bespoke proposal.</p>
+    <div className="page-book">
+      <BookRuntime />
+      <header className="topbar" id="topbar">
+        <div className="topbar__in">
+          <a className="brand" href="/" aria-label="Shreeram Events, home">
+            <img src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events" />
+          </a>
+          <nav className="nav" aria-label="Main">
+            <a href="/#hero">Events</a>
+            <a href="/#services">Services</a>
+            <a href="/#gallery">Gallery</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <a className="btn btn--small btn--ghost" href="/">Back to site</a>
+          <button className="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuOverlay" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
         </div>
+      </header>
 
-        {/* The Form */}
-        <div className="bg-white p-8 md:p-12 rounded-xl shadow-xl border border-slate-100">
-          
-          {submitStatus === "success" ? (
-            <div className="text-center py-16">
-              <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">✓</div>
-              <h2 className="text-3xl font-serif text-slate-900 mb-4">Request Sent Successfully!</h2>
-              <p className="text-slate-600">Thank you for choosing Shreeram Events. We will contact you shortly.</p>
-              <button onClick={() => setSubmitStatus(null)} className="mt-8 text-[#D4AF37] font-bold tracking-widest uppercase text-sm hover:text-slate-900">
-                Submit Another Request
-              </button>
+      <div className="menu" id="menuOverlay" hidden>
+        <nav className="menu__nav" aria-label="Mobile">
+          <a href="/#hero">Events</a>
+          <a href="/#services">Services</a>
+          <a href="/#gallery">Gallery</a>
+          <a href="/#contact">Contact</a>
+          <a className="menu__book" href="/">Back to site</a>
+        </nav>
+      </div>
+
+      <div className="bmain">
+      {/* ============ hero ============ */}
+      <section className="bhero">
+        <div className="bhero__media">
+          <picture>
+            <source type="image/avif" srcSet="/img/6.avif" />
+            <source type="image/webp" srcSet="/img/6.webp" />
+            <img src="/img/6.webp" width="1600" height="883" alt="Palace Illumination" fetchPriority="high" decoding="async" />
+          </picture>
+        </div>
+        <div className="bhero__grain"></div>
+        <div className="decor" data-decor="royal-frame"></div>
+        <div className="bhero__in">
+          <p className="kicker">Booking · Baripada, Mayurbhanj</p>
+          <h1 className="display bhero__title">Plan Your <em>Perfect Event</em></h1>
+          <p className="bhero__sub">Provide us with your details, and our team will get back to you with a bespoke proposal.</p>
+          <div className="bhero__rule"></div>
+        </div>
+      </section>
+
+      {/* ============ form ============ */}
+      <section className="book">
+        <div className="book__in">
+
+          <form className="bform rv" id="bookForm" noValidate>
+            <div className="bform__head">
+              <h2 className="bform__title">Tell us about your day</h2>
+              <p className="bform__note">Fields marked <b>*</b> are needed so we can quote accurately.</p>
             </div>
-          ) : (
 
-            <form onSubmit={handleSubmit} className="space-y-8">
-              
-              {/* Personal Details (Grid layout for desktop) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Full Name *</label>
-                  <input required type="text" name="name" value={formData.name} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" placeholder="Enter your full name" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Mobile Number *</label>
-                  <input required type="tel" name="mobile" value={formData.mobile} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" placeholder="10-digit mobile number" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">WhatsApp Number *</label>
-                  <input required type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" placeholder="WhatsApp number" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Event Type *</label>
-                  <select required name="eventType" value={formData.eventType} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors appearance-none">
-                    <option value="" disabled>Select event type...</option>
-                    {eventTypes.map(type => <option key={type} value={type}>{type}</option>)}
-                  </select>
-                </div>
+            <div className="fgrid">
+              <div className="f">
+                <label htmlFor="name">Full name <b>*</b></label>
+                <input id="name" name="name" type="text" autoComplete="name" placeholder="Your full name" required />
               </div>
-
-              {/* Event Logistics */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="md:col-span-1">
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Event Date *</label>
-                  <input required type="date" name="date" value={formData.date} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" />
-                </div>
-                <div className="md:col-span-1">
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Event Time *</label>
-                  <input required type="time" name="time" value={formData.time} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" />
-                </div>
-                <div className="md:col-span-1">
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Venue / Location *</label>
-                  <input required type="text" name="venue" value={formData.venue} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 text-slate-900 px-4 py-3 rounded focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors" placeholder="City or Venue Name" />
-                </div>
+              <div className="f">
+                <label htmlFor="mobile">Mobile number <b>*</b></label>
+                <input id="mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit mobile number" required />
               </div>
-
-              {/* Requirements (Checkboxes) */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Requirements (Select all that apply) *</label>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {requirementOptions.map(req => (
-                    <label key={req} className="flex items-center space-x-3 cursor-pointer group">
-                      <div className={`w-5 h-5 flex items-center justify-center border rounded transition-colors ${formData.requirements.includes(req) ? 'bg-[#D4AF37] border-[#D4AF37]' : 'bg-white border-slate-300 group-hover:border-[#D4AF37]'}`}>
-                        {formData.requirements.includes(req) && <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
-                      </div>
-                      <input type="checkbox" className="hidden" checked={formData.requirements.includes(req)} onChange={() => handleRequirementChange(req)} />
-                      <span className="text-sm text-slate-700">{req}</span>
-                    </label>
-                  ))}
-                </div>
+              <div className="f">
+                <label htmlFor="whatsapp">WhatsApp number <b>*</b></label>
+                <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" placeholder="WhatsApp number" required />
+                <label className="f__same" htmlFor="sameMobile"><input id="sameMobile" type="checkbox" /> Same as mobile</label>
               </div>
-
-              {/* Error Message */}
-              {submitStatus === "error" && (
-                <div className="bg-red-50 text-red-600 p-4 rounded text-sm">
-                  Something went wrong. Please check your internet connection and try again.
-                </div>
-              )}
-
-              {/* Submit Button */}
-              <div className="pt-6 border-t border-slate-100">
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting || formData.requirements.length === 0}
-                  className={`w-full md:w-auto bg-[#D4AF37] text-slate-950 text-sm uppercase tracking-widest font-bold px-12 py-4 rounded shadow-lg transition-all ${isSubmitting || formData.requirements.length === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#F3E5AB] hover:-translate-y-1'}`}
-                >
-                  {isSubmitting ? 'Sending Request...' : 'Submit Booking Request'}
-                </button>
-                {formData.requirements.length === 0 && (
-                  <p className="text-xs text-red-500 mt-2">* Please select at least one requirement.</p>
-                )}
+              <div className="f">
+                <label htmlFor="eventType">Event type <b>*</b></label>
+                <select id="eventType" name="eventType" required>
+                  <option value="" disabled>Select event type...</option>
+                  <option>Wedding</option>
+                  <option>Reception</option>
+                  <option>Engagement</option>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                  <option>Bratapanyana</option>
+                  <option>Annaprashan</option>
+                  <option>Pila Chawal</option>
+                  <option>Kuan Pujan</option>
+                  <option>Showroom Decoration</option>
+                  <option>Pandal Decoration</option>
+                  <option>Gruha Pravesh</option>
+                  <option>Baby Welcome</option>
+                  <option>Haldi</option>
+                  <option>Mehendi</option>
+                  <option>Sangeet</option>
+                </select>
               </div>
+              <div className="f">
+                <label htmlFor="date">Event date <b>*</b></label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div className="f">
+                <label htmlFor="time">Event time <b>*</b></label>
+                <input id="time" name="time" type="time" required />
+              </div>
+              <div className="f f--wide">
+                <label htmlFor="venue">Venue / location <b>*</b></label>
+                <input id="venue" name="venue" type="text" placeholder="City or venue name" required />
+              </div>
+            </div>
 
-            </form>
-          )}
+            <fieldset className="req">
+              <legend>Requirements <b>*</b> <span className="f__hint">select all that apply</span></legend>
+              <div className="req__grid">
+                <label className="chip"><input type="checkbox" name="requirements" value="Theme decor" /><span>Theme decor</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Traditional decor" /><span>Traditional decor</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Luxury decor" /><span>Luxury decor</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Decoration" /><span>Decoration</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Tent house" /><span>Tent house</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Light and sound" /><span>Light and sound</span></label>
+                <label className="chip"><input type="checkbox" name="requirements" value="Full event" /><span>Full event</span></label>
+              </div>
+            </fieldset>
+
+            <div className="submit">
+              <div className="submit__row">
+                <button className="btn btn--gold" id="submitBtn" type="submit" disabled>Submit booking request</button>
+                <p className="submit__hint" id="submitHint">Select at least one requirement to continue.</p>
+              </div>
+              <div className="berr" id="formError" role="alert" hidden>Something went wrong. Please check your internet connection and try again.</div>
+            </div>
+          </form>
+
+          <aside className="bnote rv">
+            <h2 className="bnote__title">What happens next</h2>
+            <ol className="steps">
+              <li>
+                <b>01</b>
+                <div><h3>Your brief</h3><p>Date, venue and the decor you have in mind, sent in this form.</p></div>
+              </li>
+              <li>
+                <b>02</b>
+                <div><h3>Our call</h3><p>We confirm the details on the number you give us.</p></div>
+              </li>
+              <li>
+                <b>03</b>
+                <div><h3>The proposal</h3><p>A decor plan and a quote built for your day.</p></div>
+              </li>
+            </ol>
+            <p className="bnote__foot">Planning something outside Baripada and Mayurbhanj? Say so in the venue field, we travel for the right day.</p>
+          </aside>
+
+          <div className="bstate" id="bookDone" hidden>
+            <div className="bstate__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg></div>
+            <h2 className="bstate__title">Request Sent Successfully!</h2>
+            <p className="bstate__body">Thank you for choosing Shreeram Events. We will contact you shortly.</p>
+            <button className="btn btn--ghost" type="button" id="againBtn">Submit Another Request</button>
+          </div>
 
         </div>
-      </main>
+      </section>
+      </div>
+
+      <footer className="foot">
+        <div className="foot__in">
+          <img className="foot__logo" src="/img/logo-192.png" width="900" height="596" alt="Shreeram Events &amp; Wedding Planners" />
+          <nav className="foot__nav" aria-label="Footer">
+            <a href="/#services">Services</a>
+            <a href="/#gallery">Gallery</a>
+            <a href="/#contact">Contact</a>
+            <a href="/book">Book Now</a>
+            <a href="https://shreerameventsbpd.vercel.app/privacy">Privacy Policy</a>
+            <a href="https://shreerameventsbpd.vercel.app/terms">Terms of Service</a>
+          </nav>
+          <p className="foot__copy">© 2026 Shreeram Events &amp; Wedding Planners. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
