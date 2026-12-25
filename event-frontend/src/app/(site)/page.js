@@ -15,7 +15,7 @@ export default function HomePage() {
           opening hours, no founding date. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"WebSite\", \"name\": \"Shreeram Events & Wedding Planners\", \"alternateName\": \"Shreeram Events\", \"url\": \"https://shreerameventsbpd.vercel.app/\", \"inLanguage\": \"en-IN\", \"publisher\": {\"@id\": \"https://shreerameventsbpd.vercel.app/#business\"}}" }}
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"WebSite\", \"name\": \"Shreeram Events\", \"alternateName\": \"Shreeram Events & Wedding Planners\", \"url\": \"https://shreerameventsbpd.vercel.app/\", \"inLanguage\": \"en-IN\", \"publisher\": {\"@id\": \"https://shreerameventsbpd.vercel.app/#business\"}}" }}
       />
       <script
         type="application/ld+json"
