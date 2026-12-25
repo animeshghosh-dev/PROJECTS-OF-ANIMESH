@@ -49,3 +49,9 @@ and re-encoded to webp for phones.
   hero-6  img/hero-6.webp   Pexels 36652869  "Vibrant Marigold Garlands Hanging
                             Outdoors"  https://www.pexels.com/photo/36652869/
 Each URL was fetched and its title read before it was written here.
+
+Site icon and share card
+------------------------
+favicon.ico, icon-32.png, icon-192.png, icon-512.png, apple-touch-icon.png and
+og-image.jpg are cut from public/logo.jpeg, the client's own logo. No stock
+image is used in them and no third-party licence applies.

@@ -10,6 +10,17 @@ import IntroVideo from '../../components/IntroVideo';
 export default function HomePage() {
   return (
     <div className="sr-3d">
+      {/* Structured data for Google and for the site name it shows above the
+          search result. Only facts that are on the page: no street address, no
+          opening hours, no founding date. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"WebSite\", \"name\": \"Shreeram Events & Wedding Planners\", \"alternateName\": \"Shreeram Events\", \"url\": \"https://shreerameventsbpd.vercel.app/\", \"inLanguage\": \"en-IN\", \"publisher\": {\"@id\": \"https://shreerameventsbpd.vercel.app/#business\"}}" }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"LocalBusiness\", \"@id\": \"https://shreerameventsbpd.vercel.app/#business\", \"name\": \"Shreeram Events & Wedding Planners\", \"description\": \"Wedding and event planning in Baripada and Mayurbhanj, Odisha. Mandap and stage decor, haldi and mehndi setups, floral design, lighting, tent house and full event coordination.\", \"url\": \"https://shreerameventsbpd.vercel.app/\", \"image\": \"https://shreerameventsbpd.vercel.app/og-image.jpg\", \"logo\": \"https://shreerameventsbpd.vercel.app/icon-512.png\", \"telephone\": \"+917735193240\", \"address\": {\"@type\": \"PostalAddress\", \"addressLocality\": \"Baripada\", \"addressRegion\": \"Odisha\", \"addressCountry\": \"IN\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Baripada\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Mayurbhanj\"}], \"knowsLanguage\": [\"en\", \"or\", \"hi\"], \"hasOfferCatalog\": {\"@type\": \"OfferCatalog\", \"name\": \"Event planning services\", \"itemListElement\": [{\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Wedding planning and decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Mandap and stage decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Haldi, mehndi and cultural ritual decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Theme, traditional and luxury decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Tent house, light and sound\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Full event management\"}}]}}" }}
+      />
       {/* In the HTML the server sends, not injected after hydration: no flash of
           an unstyled page while the stylesheet loads. */}
       <link rel="stylesheet" href="/site/site.css" precedence="sr-site" />
@@ -101,7 +112,7 @@ export default function HomePage() {
       <div className="stage services__stage">
       <article className="scard" data-dir="-1">
       <div className="scard__media">
-      <picture><source type="image/avif" srcSet="/img/2.avif" /><source type="image/webp" srcSet="/img/2.webp" /><img src="/slideshow/2.jpg" width="480" height="313" alt="Mandap with a golden swing seat and marigold pillars" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/2.avif" /><source type="image/webp" srcSet="/img/2.webp" /><img src="/slideshow/2.jpg" width="480" height="313" alt="A stage in red and gold drapes with carved gold pillars, hanging flower strings and a gold sofa" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="scard__body">
       <span className="scard__num">01</span>
@@ -114,7 +125,7 @@ export default function HomePage() {
 
       <article className="scard" data-dir="1">
       <div className="scard__media">
-      <picture><source type="image/avif" srcSet="/img/8.avif" /><source type="image/webp" srcSet="/img/8.webp" /><img src="/slideshow/8.jpeg" width="480" height="480" alt="Colourful pandal with umbrellas and mirror work" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/8.avif" /><source type="image/webp" srcSet="/img/8.webp" /><img src="/slideshow/8.jpeg" width="480" height="480" alt="A haldi pandal in yellow and pink drapes with mirror-work diamond panels, embroidered umbrellas overhead and a low seat below" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="scard__body">
       <span className="scard__num">02</span>
@@ -127,7 +138,7 @@ export default function HomePage() {
 
       <article className="scard" data-dir="-1">
       <div className="scard__media">
-      <picture><source type="image/avif" srcSet="/img/6.avif" /><source type="image/webp" srcSet="/img/6.webp" /><img src="/slideshow/6.jpeg" width="480" height="265" alt="Illuminated white facade with floral borders" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/6.avif" /><source type="image/webp" srcSet="/img/6.webp" /><img src="/slideshow/6.jpeg" width="480" height="265" alt="An indoor stage framed by white lotus-petal panels and hanging pastel flowers, with a sofa under a floral canopy" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="scard__body">
       <span className="scard__num">03</span>
@@ -179,7 +190,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="0">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/1-800.avif 800w, /img/1-1280.avif 1280w, /img/1.avif 1920w" sizes="(max-width:700px) 92vw, min(46vw,620px)" /><source type="image/webp" srcSet="/img/1-800.webp 800w, /img/1-1280.webp 1280w, /img/1.webp 1920w" sizes="(max-width:700px) 92vw, min(46vw,620px)" /><img src="/slideshow/1.jpg" width="1600" height="1020" alt="The Royal Mandap" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/1-800.avif 800w, /img/1-1280.avif 1280w, /img/1.avif 1920w" sizes="(max-width:700px) 92vw, min(46vw,620px)" /><source type="image/webp" srcSet="/img/1-800.webp 800w, /img/1-1280.webp 1280w, /img/1.webp 1920w" sizes="(max-width:700px) 92vw, min(46vw,620px)" /><img src="/slideshow/1.jpg" width="1600" height="1020" alt="A floral mandap stage with a rose-covered swing seat, a painted lotus backdrop and a marigold border along the front" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Signature Weddings</p>
@@ -191,7 +202,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="1">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/8.avif" /><source type="image/webp" srcSet="/img/8.webp" /><img src="/slideshow/8.jpeg" width="480" height="480" alt="Haldi Vibrance" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/8.avif" /><source type="image/webp" srcSet="/img/8.webp" /><img src="/slideshow/8.jpeg" width="480" height="480" alt="A haldi pandal in yellow and pink drapes with mirror-work diamond panels, embroidered umbrellas overhead and a low seat below" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Pre-Wedding Rituals</p>
@@ -202,7 +213,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="2">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/3.avif" /><source type="image/webp" srcSet="/img/3.webp" /><img src="/slideshow/3.jpg" width="1600" height="931" alt="Tablescape Elegance" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/3.avif" /><source type="image/webp" srcSet="/img/3.webp" /><img src="/slideshow/3.jpg" width="1600" height="931" alt="An indoor set with two maroon arches marked by silver footprints and a green velvet sofa between white urns of red flowers" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Finer Details</p>
@@ -213,7 +224,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="3">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/4.avif" /><source type="image/webp" srcSet="/img/4.webp" /><img src="/slideshow/4.jpeg" width="1600" height="777" alt="The Bride's Arrival" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/4.avif" /><source type="image/webp" srcSet="/img/4.webp" /><img src="/slideshow/4.jpeg" width="1600" height="777" alt="A red carpet aisle running between white flower arches to a gold-framed stage with a white seat" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Grand Entrances</p>
@@ -224,7 +235,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="4">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/6.avif" /><source type="image/webp" srcSet="/img/6.webp" /><img src="/slideshow/6.jpeg" width="1600" height="883" alt="Palace Illumination" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/6.avif" /><source type="image/webp" srcSet="/img/6.webp" /><img src="/slideshow/6.jpeg" width="1600" height="883" alt="An indoor stage framed by white lotus-petal panels and hanging pastel flowers, with a sofa under a floral canopy" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Venue Styling</p>
@@ -235,7 +246,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="5">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/7.avif" /><source type="image/webp" srcSet="/img/7.webp" /><img src="/slideshow/7.jpeg" width="1600" height="1200" alt="A Feast to Remember" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/7.avif" /><source type="image/webp" srcSet="/img/7.webp" /><img src="/slideshow/7.jpeg" width="1600" height="1200" alt="A white palace facade built as a stage set, lit at night, with greenery along its base" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Catering &amp; Dining</p>
@@ -246,7 +257,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="6">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/2.avif" /><source type="image/webp" srcSet="/img/2.webp" /><img src="/slideshow/2.jpg" width="1600" height="1043" alt="The First Dance" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/2.avif" /><source type="image/webp" srcSet="/img/2.webp" /><img src="/slideshow/2.jpg" width="1600" height="1043" alt="A stage in red and gold drapes with carved gold pillars, hanging flower strings and a gold sofa" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Candid Moments</p>
@@ -257,7 +268,7 @@ export default function HomePage() {
 
       <article className="pcard" data-i="7">
       <div className="pcard__frame">
-      <picture><source type="image/avif" srcSet="/img/5.avif" /><source type="image/webp" srcSet="/img/5.webp" /><img src="/slideshow/5.jpeg" width="1600" height="1004" alt="A Night to Remember" loading="lazy" decoding="async"  /></picture>
+      <picture><source type="image/avif" srcSet="/img/5.avif" /><source type="image/webp" srcSet="/img/5.webp" /><img src="/slideshow/5.jpeg" width="1600" height="1004" alt="A dark stage with large illuminated white petal panels behind a sofa, with roses along the front edge" loading="lazy" decoding="async"  /></picture>
       </div>
       <div className="pcard__plate">
       <p className="eyebrow">Reception Decor</p>

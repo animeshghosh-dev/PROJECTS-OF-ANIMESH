@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shreerameventsbpd.vercel.app/sitemap.xml

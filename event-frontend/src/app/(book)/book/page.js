@@ -7,15 +7,14 @@ import BookRuntime from '../../../components/BookRuntime';
 // /public/site/book.js, the same plain script the static build uses; React
 // does not own the form's state, so it cannot fight it.
 
-export const metadata = {
-  title: 'Book a Consultation \u00b7 Shreeram Events & Wedding Planners',
-  description:
-    'Tell Shreeram Events your date, venue and the decor you have in mind. Baripada, Mayurbhanj.',
-};
-
 export default function BookingPage() {
   return (
     <div className="page-book">
+      {/* Structured data: the same business as the landing page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"LocalBusiness\", \"@id\": \"https://shreerameventsbpd.vercel.app/#business\", \"name\": \"Shreeram Events & Wedding Planners\", \"description\": \"Wedding and event planning in Baripada and Mayurbhanj, Odisha. Mandap and stage decor, haldi and mehndi setups, floral design, lighting, tent house and full event coordination.\", \"url\": \"https://shreerameventsbpd.vercel.app/\", \"image\": \"https://shreerameventsbpd.vercel.app/og-image.jpg\", \"logo\": \"https://shreerameventsbpd.vercel.app/icon-512.png\", \"telephone\": \"+917735193240\", \"address\": {\"@type\": \"PostalAddress\", \"addressLocality\": \"Baripada\", \"addressRegion\": \"Odisha\", \"addressCountry\": \"IN\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Baripada\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Mayurbhanj\"}], \"knowsLanguage\": [\"en\", \"or\", \"hi\"], \"hasOfferCatalog\": {\"@type\": \"OfferCatalog\", \"name\": \"Event planning services\", \"itemListElement\": [{\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Wedding planning and decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Mandap and stage decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Haldi, mehndi and cultural ritual decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Theme, traditional and luxury decor\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Tent house, light and sound\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Full event management\"}}]}}" }}
+      />
       {/* Both stylesheets ship in the server HTML so the topbar can never paint
           at its intrinsic size while CSS loads. */}
       <link rel="stylesheet" href="/site/site.css" precedence="sr-site" />
